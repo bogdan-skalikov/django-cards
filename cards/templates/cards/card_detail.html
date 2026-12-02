@@ -1,0 +1,38 @@
+{% extends "cards/base.html" %}
+{% block title %}{{ card.masked_number }} — cardflow{% endblock %}
+{% block content %}
+  <p><a href="{% url 'card-list' %}">← все карты</a></p>
+  <div class="card">
+    <h2 style="margin:0 0 6px;">{{ card.masked_number }}</h2>
+    <p class="muted" style="margin:0 0 10px;">
+      {{ card.client.name }} · {{ card.currency }} ·
+      <span class="badge {{ card.status }}">{{ card.get_status_display }}</span>
+    </p>
+    <p style="margin:0;">Лимит: <b>{{ card.limit_amount }}</b> · потрачено: <b>{{ card.spent_amount }}</b> · остаток: <b>{{ card.remaining }}</b> {{ card.currency }}</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;">Списать</h3>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Провести платёж</button>
+    </form>
+  </div>
+
+  <h3>Платежи</h3>
+  <table>
+    <tr><th>ID</th><th>Сумма</th><th>Статус</th><th>Назначение</th><th>Когда</th></tr>
+    {% for payment in payments %}
+      <tr>
+        <td>{{ payment.external_id }}</td>
+        <td>{{ payment.amount }} {{ payment.currency }}</td>
+        <td>{{ payment.get_status_display }}</td>
+        <td>{{ payment.description|default:"—" }}</td>
+        <td class="muted">{{ payment.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="muted">Платежей не было.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

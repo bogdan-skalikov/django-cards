@@ -1,0 +1,25 @@
+{% extends "cards/base.html" %}
+{% block title %}Карты — cardflow{% endblock %}
+{% block content %}
+  <div style="display:flex; align-items:center; gap:12px;">
+    <h2 style="margin:0;">Виртуальные карты</h2>
+    <a href="{% url 'card-create' %}"><button type="button">Новая карта</button></a>
+  </div>
+  <p class="muted">Лимит, остаток и статус — то, что видит рекламодатель.</p>
+
+  <table>
+    <tr><th>Карта</th><th>Клиент</th><th>Статус</th><th>Лимит</th><th>Потрачено</th><th>Остаток</th></tr>
+    {% for card in cards %}
+      <tr>
+        <td><a href="{% url 'card-detail' card.pk %}">{{ card.masked_number }}</a></td>
+        <td>{{ card.client.name }}</td>
+        <td><span class="badge {{ card.status }}">{{ card.get_status_display }}</span></td>
+        <td>{{ card.limit_amount }} {{ card.currency }}</td>
+        <td>{{ card.spent_amount }} {{ card.currency }}</td>
+        <td>{{ card.remaining }} {{ card.currency }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="muted">Карт пока нет — создайте первую.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

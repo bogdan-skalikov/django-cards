@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}cardflow{% endblock %}</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Arial, sans-serif; margin: 0; background: #f5f6f8; color: #1c2430; }
+    header { background: #16324f; color: #fff; padding: 14px 24px; display: flex; gap: 18px; align-items: baseline; }
+    header a { color: #cfe0f0; text-decoration: none; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #e2e6ec; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef1f5; font-size: 14px; }
+    th { color: #5b6472; font-weight: 600; }
+    .muted { color: #6b7480; font-size: 13px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+    .badge.active { background: #e4f5e9; color: #1e7a3c; }
+    .badge.frozen { background: #fff4e0; color: #8a5a00; }
+    .badge.closed { background: #f1f2f4; color: #5b6472; }
+    .msg { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; }
+    .msg.success { background: #e4f5e9; color: #1e7a3c; }
+    .msg.error { background: #fdeaea; color: #a32525; }
+    button { background: #16324f; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+    input { padding: 6px 8px; border: 1px solid #cfd6de; border-radius: 6px; }
+    form p { margin: 8px 0; }
+  </style>
+</head>
+<body>
+<header>
+  <strong><a href="/" style="color:#fff">cardflow</a></strong>
+  <a href="/">Карты</a>
+  <a href="/admin/">Админка</a>
+  <span class="muted" style="color:#9fb4c9; margin-left:auto">учебный проект</span>
+</header>
+<main>
+  {% for message in messages %}
+    <div class="msg {{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

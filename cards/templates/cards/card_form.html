@@ -1,0 +1,13 @@
+{% extends "cards/base.html" %}
+{% block title %}Новая карта — cardflow{% endblock %}
+{% block content %}
+  <p><a href="{% url 'card-list' %}">← все карты</a></p>
+  <h2>Новая карта</h2>
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Создать</button>
+    </form>
+  </div>
+{% endblock %}
